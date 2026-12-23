@@ -489,7 +489,7 @@ namespace TargetPracticeAndMasterHunter
         public int pointsCarcassHarvesting = 10;
 
 
-        protected override void OnChange(FieldInfo field, object? oldValue, object? newValue)
+        protected override void OnChange(FieldInfo field, object oldValue, object newValue)
         {
             if (field.Name == nameof(updateMasterHunter) ||
                 field.Name == nameof(updateResearchBooks))

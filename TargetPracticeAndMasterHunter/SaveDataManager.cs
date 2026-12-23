@@ -14,9 +14,9 @@ namespace TargetPracticeAndMasterHunter
             //MelonLogger.Msg("Array serialized and saved.");
         }
 
-        public string? Load(string suffix)
+        public string Load(string suffix)
         {
-            string? serializedData = dm.Load(suffix);
+            string serializedData = dm.Load(suffix);
 
             return serializedData;
         }

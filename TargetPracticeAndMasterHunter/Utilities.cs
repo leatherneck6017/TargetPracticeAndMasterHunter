@@ -29,7 +29,7 @@ namespace TargetPracticeAndMasterHunter
             string messageScore = "";
             int numPoints = 0;
 
-            string[,]? references = skillType switch
+            string[,] references = skillType switch
             {
                 SkillType.Archery => TargetPracticeAndMasterHunter.referencesBow,
                 SkillType.Rifle => TargetPracticeAndMasterHunter.referencesRifle,

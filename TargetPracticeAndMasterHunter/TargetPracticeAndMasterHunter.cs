@@ -14,7 +14,12 @@ namespace TargetPracticeAndMasterHunter
             Settings.OnLoad();
         }
 
-        public static GearItem GetGearItemPrefab(string name) => GearItem.LoadGearItemPrefab(name).GetComponent<GearItem>();
+        // Game 2.58+ removed GearItem.LoadGearItemPrefab; load the gear prefab asset by name through Addressables instead.
+        public static GearItem GetGearItemPrefab(string name)
+        {
+            GameObject go = Il2CppTLD.AddressableAssets.AssetHelper.SafeLoadAssetAsync<GameObject>(name).WaitForCompletion();
+            return go == null ? null : go.GetComponent<GearItem>();
+        }
 
         public static void ChangePrefabCraftingSkillPoints(string name)
         {

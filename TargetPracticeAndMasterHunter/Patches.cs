@@ -12,7 +12,7 @@ namespace TargetPracticeAndMasterHunter
         public static float executionTime = Time.time;
         public static float executionTimeStone = Time.time;
         public static string[,] recordDistance = new string[13, 6];
-        public static string? serializedData = null;
+        public static string serializedData = null;
 
 
         [HarmonyPatch(typeof(SaveGameSystem), nameof(SaveGameSystem.LoadSceneData))]
@@ -27,7 +27,7 @@ namespace TargetPracticeAndMasterHunter
             {
                 SaveDataManager sdm = TargetPracticeAndMasterHunter.sdm;
 
-                string? serializedData = sdm.Load("records");
+                string serializedData = sdm.Load("records");
                 int numRows = 13;
                 int numCols = 6;
 
