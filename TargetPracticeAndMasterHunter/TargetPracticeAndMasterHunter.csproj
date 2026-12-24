@@ -3,7 +3,7 @@
 
     <PropertyGroup>
         <!--This needs to be changed for the mod to compile. Can also be overridden from the command line with -p:TLDPath=...-->
-        <TheLongDarkPath Condition="'$(TheLongDarkPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\TheLongDark</TheLongDarkPath>
+        <TheLongDarkPath Condition="'$(TheLongDarkPath)' == ''">E:\SteamLibrary\steamapps\common\TheLongDark</TheLongDarkPath>
         <TheLongDarkPath Condition="'$(TLDPath)' != ''">$(TLDPath)</TheLongDarkPath>
     </PropertyGroup>
 
@@ -106,4 +106,12 @@
         <Reference Include="UnityEngine.Il2CppAssetBundleManager" />
         <Reference Include="UnityEngine.Il2CppImageConversionManager" />
     </ItemGroup>
+
+	<!--Added for my compat fork-->
+	<PropertyGroup>
+		<TLDPath>E:\SteamLibrary\steamapps\common\TheLongDark</TLDPath>
+		<!--<RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>-->
+	</PropertyGroup>
+	<Import Project="BuildActions.targets"/>
+
 </Project>
